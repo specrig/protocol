@@ -2,14 +2,19 @@
 
 The model of a feature and an answer for each of its cells, as "Completing the
 requirements" in `specrig/spec.md` asks for them, in a file `specrig-cells` reads.
-It belongs to the delta list, so it lives with the ticket and is not committed.
+It is part of the specification: one file per feature, in `tests/cells/`, committed
+with the cases, written in spec mode and changed by every change to the feature. The
+cases keep only the answers that are cases; the decisions, the facts and what is out
+of scope live here, so the next change to the feature starts from them.
 
 ```
-specrig-cells <service> <cells.yaml>
+specrig-cells <service> [<cells.yaml>]
 ```
 
-`specrig-cells` is released with [specrig-go](https://github.com/specrig/specrig-go)
-for each platform, as `specrig-flows` is, so a project on any stack runs it without Go.
+With no file it checks every `*.yaml` in `<service>/tests/cells/`, and a service with
+none passes. `specrig-cells` is released with
+[specrig-go](https://github.com/specrig/specrig-go) for each platform, as
+`specrig-flows` is, so a project on any stack runs it without Go.
 
 ```yaml
 specrig: cells/1
@@ -52,21 +57,23 @@ The kinds for each key:
 
 ## What the tool does
 
-It reads `<service>/tests/surface.yaml` and the cases under `<service>/tests/`, then:
+It reads `<service>/tests/surface.yaml` and the cases under `<service>/tests/`, then,
+for each file:
 
 1. adds to the file every cell of `touches` it lacks, with no answer, after the
    cells already there, and writes the file back;
 2. names each entry of `touches` the surface does not have, as new;
-3. fails, naming each, on a cell with no answer or an unknown one, a `says` that is
-   empty, and a `case` that names no case below `tests/`;
-4. otherwise lists the questions, which go to the owner, and the count of each
-   answer.
+3. names, as open, a cell with no answer or an unknown one, a `says` that is empty,
+   and a `case` that names no case below `tests/` — a case renamed or deleted
+   included;
+4. lists the questions, which go to the owner, and the count of each answer.
 
-A file of a newer `cells/` version is refused.
+It fails while a cell is open or a question is: a specification with either is not
+finished. A file of a newer `cells/` version is refused.
 
 ## Fixtures
 
 [fixtures/cells](fixtures/cells) holds one service, `service/`, and a directory per
 case: `before.yaml` is the file given, `after.yaml` the file as the tool leaves it,
 and `expect.yaml`, `specrig: cells-fixtures/1`, the entries named as new, the cells
-it fails on, the cells answered by a question, and whether it fails.
+named as open, the cells answered by a question, and whether it fails.
