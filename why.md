@@ -48,9 +48,31 @@ Approval is the human switching the mode. That guarantees the order of the steps
 not that anybody read the cases: no protocol can check the reading, and a pipeline
 can check that a ticket is linked, not that it was argued.
 
+What was approved is kept as text, not as a fact: after a correction the human reads the
+difference and not the whole again, and a case rewritten past the guard shows. It is kept
+beside the session and not in it, because the step after a stop needs the specification,
+not the conversation that led to it, and a long conversation is paid for at every call.
+
 What the diff must not carry costs a glance at the file list and depends on nobody
 having followed any other rule, which is the point of having it: every other rule is
 checkable only by someone who read the work.
+
+## What the checks find
+
+Every check costs time, and whether it pays is seen over many tasks, not in one. So a
+hand-over counts what each check that ran found, nought included: without the noughts a
+check that never finds anything looks like one that nobody ran. The count is of what a
+check brought, not of defects: hand-overs used to say how many defects were known, nearly
+always none, and never what had found them.
+
+The plugin asks for the line when the mode is switched, and Rule #11 does not mention it.
+Written there, it came at one hand-over of three in a trial, and counted a new case that was
+red as planned.
+
+A defect people met is the other side of the count: it went past every check, and the cell
+that should have asked about it is what the next model needs. The count stays out of the
+repository: it says nothing of how the service works, and it is an agent's own word, good
+for weighing the checks and not the people.
 
 ## The specification
 
@@ -72,6 +94,27 @@ for one row, three columns repeating the row's name, two result columns moving a
 pair. Hence one sentence per outline, read aloud. Tables stay, and a matrix of
 transitions is what they are for; what goes is the table that needs a legend because
 one cell of it matters.
+
+## The rules, before the cases
+
+A few hundred cases follow from a few dozen rules, and a wrong rule is wrong in every one
+of them. So the owner reads the rules and answers the questions first, while a change costs
+a sentence. The models had no place for a rule at first, and agents wrote one into 18 of the
+first 19 anyway.
+
+A rule says whose it is, as an answer does. One read from the code describes what the
+service does, its mistakes included, and beside a rule the owner chose it looks the same.
+And it is written once. Kept both in the model and as a `Rule` of the cases, it drifts;
+named from the model, a rule the owner agreed to cannot be reworded unnoticed.
+
+A recommendation beside a question is an answer half given: the owner weighs it instead of
+the question. Out of 63 asked that way 15 were turned down, so the answer is worth having
+before the recommendation is seen.
+
+One question asked in two features at different times gets two answers, and nobody notices:
+the texts never share a word. The page of rules puts them side by side by the kind of cell,
+which is all a tool can do. That they contradict each other is a judgement, and a difference
+is often right.
 
 ## A specification that reads
 
